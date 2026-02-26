@@ -1,0 +1,342 @@
+:root {
+  --green: #3deb7c;
+  --purple: #b07cff;
+  --bg-dark: #0a0a0f;
+  --bg-panel: #111118;
+  --bg-card: #16161f;
+  --bg-well: #0d0d14;
+  --border: #1e1e2a;
+  --text-dim: #555566;
+  --text-mid: #888899;
+  --text-bright: #ccccdd;
+}
+
+.mixer-shell {
+  width: 100%;
+  height: 100vh;
+  background: var(--bg-dark);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+/* ===== TITLE BAR (draggable) ===== */
+.titlebar {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  -webkit-app-region: drag;
+  flex-shrink: 0;
+}
+
+.titlebar-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.titlebar-title .green { color: var(--green); }
+.titlebar-title .purple { color: var(--purple); }
+
+.titlebar-controls {
+  display: flex;
+  gap: 6px;
+  -webkit-app-region: no-drag;
+}
+
+.titlebar-btn {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.titlebar-btn:hover { opacity: 0.8; }
+.titlebar-btn.minimize { background: #f5c542; }
+.titlebar-btn.maximize { background: #34c759; }
+.titlebar-btn.close { background: #ff5f57; }
+
+/* ===== SPECTRUM ANALYZER ===== */
+.spectrum-section {
+  height: 200px;
+  background: var(--bg-panel);
+  border-bottom: 2px solid;
+  border-image: linear-gradient(90deg, var(--green), var(--purple)) 1;
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.spectrum-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.spectrum-overlay {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.spectrum-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.device-info {
+  display: flex;
+  gap: 12px;
+}
+
+.device-tag {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* ===== FADER SECTION ===== */
+.fader-section {
+  flex: 1;
+  display: flex;
+  padding: 8px;
+  gap: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: var(--bg-dark);
+}
+
+/* ===== CHANNEL CARD ===== */
+.channel-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 6px;
+  min-width: 68px;
+  gap: 4px;
+  transition: border-color 0.2s;
+}
+
+.channel-card:hover {
+  border-color: #2a2a3a;
+}
+
+.channel-card.master {
+  border-color: var(--purple);
+  background: linear-gradient(180deg, rgba(176, 124, 255, 0.08) 0%, var(--bg-card) 100%);
+  min-width: 76px;
+}
+
+/* App icon / mute button */
+.channel-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  cursor: pointer;
+  position: relative;
+  background: rgba(255, 255, 255, 0.06);
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.channel-icon:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.channel-icon.muted::after {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 2px;
+  background: #ff4444;
+  transform: rotate(-45deg);
+  border-radius: 1px;
+}
+
+/* Volume number */
+.channel-volume {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-bright);
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* ===== FADER WELL ===== */
+.fader-well {
+  width: 32px;
+  height: 120px;
+  background: var(--bg-well);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Tick marks */
+.fader-ticks {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  right: -8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.fader-tick {
+  width: 4px;
+  height: 1px;
+  background: var(--text-dim);
+}
+
+/* Fill bar */
+.fader-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-radius: 0 0 7px 7px;
+  transition: height 0.05s;
+  opacity: 0.6;
+}
+
+/* Knob */
+.fader-knob {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 14px;
+  background: linear-gradient(180deg, #444455, #2a2a35);
+  border: 1px solid #555566;
+  border-radius: 3px;
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+}
+
+.fader-knob:active { cursor: grabbing; }
+
+/* Grip lines on knob */
+.knob-grip {
+  display: flex;
+  gap: 2px;
+}
+
+.knob-grip span {
+  width: 8px;
+  height: 1px;
+  background: #777788;
+}
+
+/* Channel label */
+.channel-label {
+  font-size: 9px;
+  font-weight: 500;
+  color: var(--text-mid);
+  text-align: center;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 60px;
+  flex-shrink: 0;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  background: var(--bg-panel);
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.footer-left, .footer-right {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.footer-tag {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.footer-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* Peak meter bars next to fader */
+.peak-meter {
+  width: 4px;
+  height: 120px;
+  background: var(--bg-well);
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.peak-meter-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-radius: 2px;
+  transition: height 0.1s;
+}
+
+.fader-row {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
